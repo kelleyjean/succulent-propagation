@@ -1,0 +1,21 @@
+CREATE TABLE propagation_specimens (
+    specimen_id TEXT PRIMARY KEY NOT NULL,
+    parent_plant_id TEXT NOT NULL,
+    succulent_id TEXT NOT NULL,
+    date_started TEXT NOT NULL,
+    leaf_length_cm REAL,
+    size_category TEXT,
+    health_status_id INTEGER,
+    status TEXT,
+    first_root_date TEXT,
+    days_to_first_root INTEGER,
+    first_rosette_date TEXT,
+	total_lumens INTEGER,
+	soil_type,
+    days_to_first_rosette INTEGER,
+    establishment_date TEXT,
+    total_days_to_establishment INTEGER,
+    final_outcome TEXT,
+    initial_photo_filename TEXT,
+    notes TEXT
+);
