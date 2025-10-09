@@ -1,21 +1,26 @@
+-- Specimens (individual leaves)
 CREATE TABLE propagation_specimens (
     specimen_id TEXT PRIMARY KEY NOT NULL,
     parent_plant_id TEXT NOT NULL,
     succulent_id TEXT NOT NULL,
     date_started TEXT NOT NULL,
     leaf_length_cm REAL,
-    size_category TEXT,
-    health_status_id INTEGER,
+    leaf_size_category TEXT,
+    initial_health_status INTEGER,
+    substrate_type TEXT,
+    substrate_moisture_level TEXT,
     status TEXT,
     first_root_date TEXT,
     days_to_first_root INTEGER,
     first_rosette_date TEXT,
-	total_lumens INTEGER,
-	soil_type,
     days_to_first_rosette INTEGER,
     establishment_date TEXT,
     total_days_to_establishment INTEGER,
     final_outcome TEXT,
     initial_photo_filename TEXT,
-    notes TEXT
+    notes TEXT,
+    FOREIGN KEY (parent_plant_id) REFERENCES experimental_parent_plants(parent_plant_id),
+    FOREIGN KEY (succulent_id) REFERENCES succulent_reference(succulent_id),
+    FOREIGN KEY (initial_health_status) REFERENCES health_status_categories(health_score),
+    FOREIGN KEY (leaf_size_category) REFERENCES leaf_size_categories(size_category)
 );

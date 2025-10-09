@@ -1,3 +1,4 @@
+-- Daily observations
 CREATE TABLE daily_observations (
     observation_id INTEGER PRIMARY KEY AUTOINCREMENT,
     specimen_id TEXT NOT NULL,
@@ -7,6 +8,9 @@ CREATE TABLE daily_observations (
     rosette_status TEXT,
     mother_leaf_status TEXT,
     overall_health INTEGER,
+    substrate_change TEXT,
     photo_taken TEXT,
-    notes TEXT
+    notes TEXT,
+    FOREIGN KEY (specimen_id) REFERENCES specimens(specimen_id),
+    FOREIGN KEY (overall_health) REFERENCES health_status_categories(health_score)
 );
